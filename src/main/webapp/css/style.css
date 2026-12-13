@@ -1,0 +1,393 @@
+:root {
+    /* Color Tokens */
+    --color-pink:      #E25098;
+    --color-chocolate: #7B3F00;
+    --color-cream:     #FFFDD0;
+    --color-lilac:     #D891EF;
+    --color-white:     #FFFFFF;
+    --color-ink:       #1A1A1A;
+    --color-dough:     #E3B26B;
+    --color-crust:     #C27A32;
+    --color-chip:      #4A2B1A;
+    --color-blueberry-dough: #C9B8E8;
+    --color-blueberry:       #3F4FA3;
+
+    /* Status colors (flash messages, order badges) */
+    --color-success:    #2E7D32;
+    --color-success-bg: #E6F4EA;
+    --color-error:      #C62828;
+    --color-error-bg:   #FDECEA;
+
+    /* Purpose names that point to the palette */
+    --color-page-bg:    var(--color-cream);
+    --color-surface:    var(--color-chocolate);
+    --color-text:       var(--color-ink);
+    --color-text-on-surface: var(--color-cream);
+
+    /* Outline and radius */
+    --outline-width: 3px;
+    --outline:       var(--outline-width) solid var(--color-ink);
+    --radius-sm: 8px;
+    --radius-lg: 32px;
+
+    /* Remaining spacing */
+    --spacing-xs: 4px;
+    --spacing-xl: 48px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 32px;
+
+    /* Typography */
+    --font-display: "Fredoka", "Chewy", "Comic Sans MS", cursive, sans-serif;
+    --font-body:    "Nunito", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    --font-size-sm: 0.875rem;
+    --font-size-lg: 1.25rem;
+    --font-size-xl: 2rem;
+    --font-size-md: 1rem;
+
+    /* Animation of cookie */
+    --size: 50px;
+    --duration:8s;
+    --delay:0s;
+    --x1: 30%; --y1: 30%;
+    --x2: 65%; --y2: 40%;
+    --x3: 45%; --y3: 70%;
+    --x4: 75%; --y4: 75%;
+}
+body {
+    margin: 0;
+    background-color: var(--color-page-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--font-size-md);
+}
+
+.auth-page {
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding: var(--spacing-md);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--color-lilac);
+    background-image: repeating-linear-gradient(
+            90deg,
+            var(--color-lilac) 0 75px,
+            var(--color-pink) 75px 150px
+    );
+}
+
+.auth-card {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 440px;
+    min-height: 440px;
+    padding: var(--spacing-xl);
+    color: var(--color-ink);
+    border: var(--outline);
+    border-radius: 48% 52% 50% 50% / 52% 48% 52% 48%;
+    position: relative;
+    z-index: 1;
+
+    /* centers heading + form inside the card */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    background-color: var(--color-dough);
+    background-image:
+        /* chips: loose ring, kept away from the middle */
+            radial-gradient(ellipse 16px 12px at 50% 11%, var(--color-chip) 0 98%, transparent 100%),
+            radial-gradient(ellipse 12px 15px at 78% 22%, var(--color-chip) 0 98%, transparent 100%),
+            radial-gradient(ellipse 15px 11px at 92% 52%, var(--color-chip) 0 98%, transparent 100%),
+            radial-gradient(ellipse 11px 14px at 76% 80%, var(--color-chip) 0 98%, transparent 100%),
+            radial-gradient(ellipse 16px 12px at 42% 91%, var(--color-chip) 0 98%, transparent 100%),
+            radial-gradient(ellipse 12px 15px at 20% 77%, var(--color-chip) 0 98%, transparent 100%),
+            radial-gradient(ellipse 15px 11px at 8% 46%,  var(--color-chip) 0 98%, transparent 100%),
+            radial-gradient(ellipse 11px 14px at 23% 21%, var(--color-chip) 0 98%, transparent 100%),
+                /* baked rim: dough in the middle, crust at the edge */
+            radial-gradient(circle farthest-side at 50% 50%, var(--color-dough) 0 62%, var(--color-crust) 100%);
+    background-repeat: no-repeat;
+
+    box-shadow:
+            inset 0 -10px 0 rgba(0, 0, 0, 0.15),
+            0 var(--spacing-sm) 0 rgba(26, 26, 26, 0.35);
+}
+.cookie-rain {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+.falling-cookie {
+    position: absolute;
+    top: calc(var(--size, 50px) * -1);
+    width: var(--size, 50px);
+    height: var(--size, 50px);
+    border-radius: 50%;
+    border: 2px solid var(--color-ink);
+    animation: cookie-fall var(--duration, 8s) linear infinite;
+    animation-delay: var(--delay, 0s);
+}
+
+.falling-cookie.classecookie {
+    background-color: var(--color-dough);
+    background-image:
+            radial-gradient(circle at var(--x1, 30%) var(--y1, 30%), var(--color-chip) 0 12%, transparent 13%),
+            radial-gradient(circle at var(--x2, 65%) var(--y2, 40%), var(--color-chip) 0 10%, transparent 11%),
+            radial-gradient(circle at var(--x3, 45%) var(--y3, 70%), var(--color-chip) 0 12%, transparent 13%),
+            radial-gradient(circle at var(--x4, 75%) var(--y4, 75%), var(--color-chip) 0 9%,  transparent 10%);
+}
+
+.falling-cookie.chococokie {
+    background-color: var(--color-chocolate);
+    background-image:
+            radial-gradient(circle at var(--x1, 30%) var(--y1, 30%), var(--color-chip) 0 12%, transparent 13%),
+            radial-gradient(circle at var(--x2, 65%) var(--y2, 40%), var(--color-chip) 0 10%, transparent 11%),
+            radial-gradient(circle at var(--x3, 45%) var(--y3, 70%), var(--color-chip) 0 12%, transparent 13%),
+            radial-gradient(circle at var(--x4, 75%) var(--y4, 75%), var(--color-chip) 0 9%,  transparent 10%);
+}
+
+.falling-cookie.blueberrycookie {
+    background-color: var(--color-blueberry-dough);
+    background-image:
+            radial-gradient(circle at var(--x1, 30%) var(--y1, 30%), var(--color-blueberry) 0 12%, transparent 13%),
+            radial-gradient(circle at var(--x2, 65%) var(--y2, 40%), var(--color-chip) 0 10%, transparent 11%),
+            radial-gradient(circle at var(--x3, 45%) var(--y3, 70%), var(--color-chip) 0 12%, transparent 13%),
+            radial-gradient(circle at var(--x4, 75%) var(--y4, 75%), var(--color-blueberry) 0 9%,  transparent 10%);
+}
+@keyframes cookie-fall {
+    from { transform: translateY(0) rotate(0deg); }
+    to   { transform: translateY(calc(100vh + 150px)) rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cookie-rain {
+        display: none;
+    }
+}
+.auth-card h1 {
+    margin: 0 0 var(--spacing-md);
+    font-family: var(--font-display);
+    font-size: var(--font-size-xl);
+    text-align: center;
+}
+
+/* ---------- Navbar ---------- */
+.site-header {
+    background-color: var(--color-surface);
+    color: var(--color-text-on-surface);
+}
+
+.navbar {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: var(--spacing-md);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-family: var(--font-display);
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--color-dough);
+    -webkit-text-stroke: 6px var(--color-ink);
+    paint-order: stroke fill;
+}
+
+.logo::before {
+    content: "";
+    width: 32px;
+    height: 32px;
+    border: 2px solid var(--color-ink);
+    border-radius: 50%;
+    background-color: var(--color-dough);
+    background-image:
+            radial-gradient(circle at 32% 32%, var(--color-chip) 0 12%, transparent 13%),
+            radial-gradient(circle at 66% 44%, var(--color-chip) 0 10%, transparent 11%),
+            radial-gradient(circle at 44% 72%, var(--color-chip) 0 12%, transparent 13%);
+}
+
+.nav-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.nav-links a {
+    display: inline-block;
+    padding: var(--spacing-sm);
+    color: var(--color-text-on-surface);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.nav-links a:hover {
+    text-decoration: underline;
+}
+
+.nav-links a:focus-visible,
+.logo:focus-visible {
+    outline: 3px solid var(--color-cream);
+    outline-offset: 3px;
+}
+
+.nav-user {
+    font-size: var(--font-size-sm);
+}
+
+/* thin tablecloth band under the navbar */
+.cloth-band {
+    height: 10px;
+    border-top: var(--outline);
+    border-bottom: var(--outline);
+    background-image: repeating-linear-gradient(
+            90deg,
+            var(--color-lilac) 0 15px,
+            var(--color-pink) 15px 30px
+    );
+}
+/* ---------- Homepage ---------- */
+.home {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: var(--spacing-lg) var(--spacing-md);
+}
+
+.home-title {
+    margin: 0 0 var(--spacing-lg);
+    font-family: var(--font-display);
+    font-size: var(--font-size-xl);
+    text-align: center;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.category-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-lg);
+    min-height: 44px;
+    text-align: center;
+    text-decoration: none;
+    color: var(--color-ink);
+    border: var(--outline);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 var(--spacing-sm) 0 rgba(26, 26, 26, 0.35);
+    transition: transform 0.15s ease;
+}
+
+.category-card h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--font-size-lg);
+}
+
+.category-card p {
+    margin: 0;
+}
+
+.card-cta {
+    margin-top: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+    background-color: var(--color-cream);
+    border: var(--outline);
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+}
+
+.category-card:hover,
+.category-card:focus-visible {
+    transform: translateY(-4px);
+}
+
+.category-card:focus-visible {
+    outline: 4px solid var(--color-ink);
+    outline-offset: 4px;
+}
+
+/* card colours */
+.category-classic { background-color: var(--color-dough); }
+.category-gift    { background-color: var(--color-pink); }
+.category-premium { background-color: var(--color-blueberry-dough); }
+
+/* card illustrations */
+.card-icon {
+    width: 90px;
+    height: 90px;
+    border: var(--outline);
+    flex-shrink: 0;
+}
+
+.category-classic .card-icon {
+    border-radius: 50%;
+    background-color: var(--color-dough);
+    background-image:
+            radial-gradient(circle at 30% 30%, var(--color-chip) 0 10%, transparent 11%),
+            radial-gradient(circle at 68% 38%, var(--color-chip) 0 9%,  transparent 10%),
+            radial-gradient(circle at 42% 70%, var(--color-chip) 0 11%, transparent 12%),
+            radial-gradient(circle at 74% 72%, var(--color-chip) 0 8%,  transparent 9%);
+}
+
+.category-gift .card-icon {
+    border-radius: var(--radius-sm);
+    background-color: var(--color-cream);
+    background-image:
+            linear-gradient(var(--color-pink), var(--color-pink)),
+            linear-gradient(var(--color-pink), var(--color-pink));
+    background-size: 100% 18px, 18px 100%;
+    background-position: 0 35%, 65% 0;
+    background-repeat: no-repeat;
+}
+
+.category-premium .card-icon {
+    border-radius: 50%;
+    background-color: var(--color-blueberry-dough);
+    background-image:
+            radial-gradient(circle at 30% 32%, var(--color-blueberry) 0 11%, transparent 12%),
+            radial-gradient(circle at 68% 40%, var(--color-chip) 0 9%, transparent 10%),
+            radial-gradient(circle at 45% 72%, var(--color-blueberry) 0 10%, transparent 11%),
+            linear-gradient(135deg, transparent 40%, var(--color-cream) 40% 48%, transparent 48%);
+}
+
+/* story box */
+.story-box {
+    max-width: 560px;
+    margin: var(--spacing-xl) auto 0;
+    padding: var(--spacing-lg);
+    background-color: var(--color-white);
+    border: var(--outline);
+    border-radius: var(--radius-lg);
+    text-align: center;
+}
+
+.story-box p {
+    margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .category-card {
+        transition: none;
+    }
+}
