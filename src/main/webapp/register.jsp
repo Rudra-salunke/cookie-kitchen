@@ -2,13 +2,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
     <meta charset="UTF-8">
     <title>Register</title>
 </head>
-<body>
+<body class="auth-page">
+<div class="cookie-rain" aria-hidden="true">
+</div>
 <c:if test="${not empty error}">
     <p style="color:red;">${error}</p>
 </c:if>
+<div class="auth-card">
 <form name="detail" method="post" action="register">
     <table>
         <tr>
@@ -28,13 +32,15 @@
             <td><input type="password" name="password" required/></td>
         </tr>
         <tr>
-            <td><input type="checkbox" name="chk1" value="check1" required/> Agree to terms and conditions.</td>
+            <td colspan="2"><input type="checkbox" name="chk1" value="check1" required/> Agree to terms and conditions.</td>
         </tr>
         <tr>
-            <td><input type="submit" name="submit" value="Register"/>
+            <td colspan="2"><input type="submit" name="submit" value="Register"/>
                 <input type="reset" name="reset" value="Reset"/></td>
         </tr>
     </table>
 </form>
+</div>
+<script src="${pageContext.request.contextPath}/js/cookie-rain.js" defer></script>
 </body>
 </html>
