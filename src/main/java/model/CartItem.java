@@ -11,8 +11,9 @@ public class CartItem {
     private BigDecimal unitPrice;
     private int stock;
     private boolean available;
+    private int categoryId;
 
-    public CartItem(int id, int productId, int quantity, String name, String imageUrl, BigDecimal unitPrice, int stock, boolean available) {
+    public CartItem(int id, int productId, int quantity, String name, String imageUrl, BigDecimal unitPrice, int stock, boolean available , int categoryId) {
         this.id = id;
         this.productId = productId;
         this.quantity = quantity;
@@ -21,6 +22,7 @@ public class CartItem {
         this.unitPrice = unitPrice;
         this.stock = stock;
         this.available = available;
+        this.categoryId=categoryId;
     }
 
     public int getId() {
@@ -88,5 +90,13 @@ public class CartItem {
     }
     public BigDecimal getSubtotal() {
         return unitPrice.multiply(BigDecimal.valueOf(quantity));
+    }
+
+    public int getCategoryId() {
+        return categoryId;
+    }
+
+    public void setCategoryId(int categoryId) {
+        this.categoryId = categoryId;
     }
 }

@@ -5,59 +5,107 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Checkout</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Checkout - Cookie Grandma</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito:wght@400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
-<h1>Checkout</h1>
 
-<c:if test="${not empty flash}">
-    <p><c:out value="${flash}"/></p>
-</c:if>
+<jsp:include page="/WEB-INF/fragments/navbar-icons.jsp"/>
 
-<table border="1" cellpadding="8">
-    <tr>
-        <th>Name</th><th>Quantity</th><th>Unit Price</th><th>Subtotal</th>
-    </tr>
-    <c:forEach var="item" items="${cartItems}">
-        <tr>
-            <td><c:out value="${item.name}"/></td>
-            <td><c:out value="${item.quantity}"/></td>
-            <td><fmt:formatNumber value="${item.unitPrice}" minFractionDigits="2" maxFractionDigits="2"/></td>
-            <td><fmt:formatNumber value="${item.subtotal}" minFractionDigits="2" maxFractionDigits="2"/></td>
-        </tr>
-    </c:forEach>
-    <tr>
-        <td colspan="3"><strong>Total</strong></td>
-        <td><strong><fmt:formatNumber value="${grandTotal}" minFractionDigits="2" maxFractionDigits="2"/></strong></td>
-    </tr>
-</table>
+<main class="checkout-main">
 
-<p><a href="${pageContext.request.contextPath}/cart">Back to cart</a></p>
+    <a class="btn back-link" href="${pageContext.request.contextPath}/cart">&larr; Back to cart</a>
 
-<form method="post" action="${pageContext.request.contextPath}/checkout">
-    <input type="hidden" name="token" value="${token}">
-    <p>
-        <label for="line1">Address Line 1 *</label><br>
-        <input type="text" id="line1" name="line1" required maxlength="255">
-    </p>
-    <p>
-        <label for="line2">Address Line 2</label><br>
-        <input type="text" id="line2" name="line2" maxlength="255">
-    </p>
-    <p>
-        <label for="city">City *</label><br>
-        <input type="text" id="city" name="city" required maxlength="80">
-    </p>
-    <p>
-        <label for="pincode">Pincode *</label><br>
-        <input type="text" id="pincode" name="pincode" required pattern="\d{6}" maxlength="6" title="6 digits">
-    </p>
-    <p>
-        <label><input type="radio" name="paymentMethod" value="COD" checked> Cash on delivery</label><br>
-        <label><input type="radio" name="paymentMethod" value="ONLINE"> Online (demo)</label><br>
-        <small>No card details are collected on this page.</small>
-    </p>
-    <button type="submit" id="submitBtn">Place Order</button>
-</form>
+    <c:if test="${not empty flash}">
+        <p class="flash" role="status"><c:out value="${flash}"/></p>
+    </c:if>
+
+    <%-- the receipt --%>
+    <section class="receipt" aria-labelledby="checkout-heading">
+        <h1 class="receipt-title" id="checkout-heading">Checkout</h1>
+        <p class="receipt-sub">Cookie Grandma &middot; order slip</p>
+
+        <ul class="receipt-list">
+            <c:forEach var="item" items="${cartItems}">
+                <li class="receipt-line">
+                    <span class="receipt-line-name">
+                        <c:out value="${item.name}"/>
+                        <span class="receipt-line-detail">
+                            <c:out value="${item.quantity}"/> &times;
+                            <fmt:formatNumber value="${item.unitPrice}" type="currency" currencySymbol="₹"/>
+                        </span>
+                    </span>
+                    <p class="receipt-line-total">
+                        <fmt:formatNumber value="${item.subtotal}" type="currency" currencySymbol="₹"/>
+                    </p>
+                </li>
+            </c:forEach>
+        </ul>
+
+        <div class="receipt-total">
+            <span>TOTAL</span>
+            <strong><fmt:formatNumber value="${grandTotal}" type="currency" currencySymbol="₹"/></strong>
+        </div>
+    </section>
+
+    <%-- the delivery box --%>
+    <form class="checkout-box" method="post" action="${pageContext.request.contextPath}/checkout"
+          aria-labelledby="delivery-heading">
+        <h2 id="delivery-heading">Delivery details</h2>
+
+        <input type="hidden" name="token" value="${token}">
+
+        <div class="form-field">
+            <label for="line1">Address Line 1 <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="line1" name="line1" required maxlength="255"
+                   autocomplete="address-line1">
+        </div>
+
+        <div class="form-field">
+            <label for="line2">Address Line 2</label>
+            <input type="text" id="line2" name="line2" maxlength="255"
+                   autocomplete="address-line2">
+        </div>
+
+        <div class="form-row">
+            <div class="form-field">
+                <label for="city">City <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="city" name="city" required maxlength="80"
+                       autocomplete="address-level2">
+            </div>
+
+            <div class="form-field">
+                <label for="pincode">Pincode <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="pincode" name="pincode" required
+                       pattern="\d{6}" maxlength="6" inputmode="numeric"
+                       autocomplete="postal-code" title="6 digits"
+                       aria-describedby="pincode-hint">
+                <p class="form-hint" id="pincode-hint">6 digits, for example 380001</p>
+            </div>
+        </div>
+
+        <fieldset class="pay-options">
+            <legend>Payment</legend>
+            <label class="pay-option">
+                <input type="radio" name="paymentMethod" value="COD" checked>
+                <span>Cash on delivery</span>
+            </label>
+            <label class="pay-option">
+                <input type="radio" name="paymentMethod" value="ONLINE">
+                <span>Online (demo)</span>
+            </label>
+        </fieldset>
+        <p class="pay-note">No card details are collected on this page.</p>
+
+        <button type="submit" id="submitBtn" class="btn btn-primary checkout-submit">Place Order</button>
+    </form>
+
+</main>
+<script src="${pageContext.request.contextPath}/js/validate.js" defer></script>
 </body>
 </html>

@@ -13,9 +13,14 @@
 </head>
 <body>
 
-<jsp:include page="/WEB-INF/fragments/navbar.jsp"/>
+<jsp:include page="/WEB-INF/fragments/navbar-icons.jsp"/>
 
 <main class="home">
+<div class="cookie-pile" aria-hidden="true">
+    <div><span></span></div>
+    <div><span></span><span></span></div>
+    <div><span></span><span></span><span></span></div>
+</div>
     <h1 class="home-title">Warm cookies, just like grandma's</h1>
 
     <section class="category-grid" aria-label="Cookie categories">

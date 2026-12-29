@@ -5,78 +5,148 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Your Cart - Cookie Cloud Kitchen</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Your Cart - Cookie Grandma</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito:wght@400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
-<h1>Your Cart</h1>
 
-<c:if test="${not empty flash}">
-    <p><c:out value="${flash}"/></p>
-</c:if>
+<jsp:include page="/WEB-INF/fragments/navbar-icons.jsp"/>
 
-<c:choose>
-    <c:when test="${empty cartItems}">
-        <p>Your cart is empty.</p>
-        <a href="${pageContext.request.contextPath}/menu">Browse the menu</a>
-    </c:when>
+<main class="cartc-main">
+    <h1 class="cartc-title">Your Cart</h1>
 
-    <c:otherwise>
-        <c:set var="hasProblem" value="false"/>
-        <table border="1" cellpadding="8">
-            <tr>
-                <th>Item</th><th>Price</th><th>Quantity</th><th>Subtotal</th><th></th>
-            </tr>
-            <c:forEach var="item" items="${cartItems}">
-                <tr>
-                    <td>
-                        <img src="${item.imageUrl}" alt="<c:out value='${item.name}'/>" width="60">
-                        <c:out value="${item.name}"/>
-                        <c:if test="${!item.available}">
-                            <br><strong>Unavailable. Please remove this item.</strong>
-                            <c:set var="hasProblem" value="true"/>
-                        </c:if>
-                        <c:if test="${item.available && item.quantity > item.stock}">
-                            <br><strong>Only <c:out value="${item.stock}"/> left. Please reduce the quantity.</strong>
-                            <c:set var="hasProblem" value="true"/>
-                        </c:if>
-                    </td>
-                    <td><fmt:formatNumber value="${item.unitPrice}" minFractionDigits="2" maxFractionDigits="2"/></td>
-                    <td>
-                        <form method="post" action="${pageContext.request.contextPath}/cart">
-                            <input type="hidden" name="action" value="update">
-                            <input type="hidden" name="cartItemId" value="${item.id}">
-                            <input type="number" name="quantity" value="${item.quantity}" min="1" max="20" required>
-                            <button type="submit">Update</button>
-                        </form>
-                    </td>
-                    <td><fmt:formatNumber value="${item.subtotal}" minFractionDigits="2" maxFractionDigits="2"/></td>
-                    <td>
-                        <form method="post" action="${pageContext.request.contextPath}/cart">
-                            <input type="hidden" name="action" value="remove">
-                            <input type="hidden" name="cartItemId" value="${item.id}">
-                            <button type="submit">Remove</button>
-                        </form>
-                    </td>
-                </tr>
-            </c:forEach>
-            <tr>
-                <td colspan="3"><strong>Total</strong></td>
-                <td colspan="2"><strong><fmt:formatNumber value="${GrandTotal}" minFractionDigits="2" maxFractionDigits="2"/></strong></td>
-            </tr>
-        </table>
+    <c:if test="${not empty flash}">
+        <p class="flash" role="status"><c:out value="${flash}"/></p>
+    </c:if>
 
-        <p>
-            <a href="${pageContext.request.contextPath}/menu">Continue shopping</a>
-            <c:choose>
-                <c:when test="${hasProblem}">
-                    <button disabled>Fix the items above to check out</button>
-                </c:when>
-                <c:otherwise>
-                    <a href="${pageContext.request.contextPath}/checkout">Proceed to checkout</a>
-                </c:otherwise>
-            </c:choose>
-        </p>
-    </c:otherwise>
-</c:choose>
+    <c:choose>
+        <c:when test="${empty cartItems}">
+            <section class="cartc-empty">
+                <p>Your cart is empty. The oven is warm, though.</p>
+                <a class="btn btn-primary" href="${pageContext.request.contextPath}/menu">Browse the menu</a>
+            </section>
+        </c:when>
+
+        <c:otherwise>
+            <c:set var="hasProblem" value="false"/>
+
+            <div class="cartc-layout">
+
+                <ul class="cartc-list">
+                    <c:forEach var="item" items="${cartItems}">
+
+                        <%-- category ids: Classic 7, Premium 8, Gift Box 9 (same as menu and product pages) --%>
+                        <c:choose>
+                            <c:when test="${item.categoryId == 7}">
+                                <c:set var="skin" value="cartc-card--classic"/>
+                                <c:set var="badge" value="Classic"/>
+                            </c:when>
+                            <c:when test="${item.categoryId == 9}">
+                                <c:set var="skin" value="cartc-card--gift"/>
+                                <c:set var="badge" value="Gift Box"/>
+                            </c:when>
+                            <c:when test="${item.categoryId == 8}">
+                                <c:set var="skin" value="cartc-card--premium"/>
+                                <c:set var="badge" value="Premium"/>
+                            </c:when>
+                            <c:otherwise>
+                                <c:set var="skin" value=""/>
+                                <c:set var="badge" value=""/>
+                            </c:otherwise>
+                        </c:choose>
+
+                        <li class="cartc-card ${skin}">
+                            <img class="cartc-img"
+                                 src="<c:out value='${item.imageUrl}'/>"
+                                 alt="<c:out value='${item.name}'/>">
+
+                            <div class="cartc-body">
+                                <c:if test="${not empty badge}">
+                                    <span class="product-badge">${badge}</span>
+                                </c:if>
+                                <h2 class="cartc-name"><c:out value="${item.name}"/></h2>
+                                <p class="cartc-unit">
+                                    <fmt:formatNumber value="${item.unitPrice}" type="currency" currencySymbol="₹"/> each
+                                </p>
+
+                                <c:if test="${!item.available}">
+                                    <p class="cartc-problem">Unavailable. Please remove this item.</p>
+                                    <c:set var="hasProblem" value="true"/>
+                                </c:if>
+                                <c:if test="${item.available && item.quantity > item.stock}">
+                                    <p class="cartc-problem">
+                                        Only <c:out value="${item.stock}"/> left. Please reduce the quantity.
+                                    </p>
+                                    <c:set var="hasProblem" value="true"/>
+                                </c:if>
+
+                                <div class="cartc-controls">
+                                    <form class="cartc-qty" method="post" action="${pageContext.request.contextPath}/cart">
+                                        <input type="hidden" name="action" value="update">
+                                        <input type="hidden" name="cartItemId" value="${item.id}">
+                                        <label class="visually-hidden" for="qty-${item.id}">
+                                            Quantity for <c:out value="${item.name}"/>
+                                        </label>
+                                        <input type="number" id="qty-${item.id}" name="quantity"
+                                               value="${item.quantity}" min="1"
+                                               max="${item.stock >= 1 && item.stock < 20 ? item.stock : 20}" required>
+                                        <button type="submit" class="btn btn-small">Update</button>
+                                    </form>
+
+                                    <form method="post" action="${pageContext.request.contextPath}/cart">
+                                        <input type="hidden" name="action" value="remove">
+                                        <input type="hidden" name="cartItemId" value="${item.id}">
+                                        <button type="submit" class="btn btn-small btn-ghost"
+                                                aria-label="Remove <c:out value='${item.name}'/>">Remove</button>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <p class="cartc-subtotal">
+                                <fmt:formatNumber value="${item.subtotal}" type="currency" currencySymbol="₹"/>
+                            </p>
+                        </li>
+                    </c:forEach>
+                </ul>
+
+                <aside class="cartc-summary" aria-labelledby="summary-heading">
+                    <h2 id="summary-heading">Order summary</h2>
+
+                    <dl class="cartc-lines">
+                        <dt>Different cookies</dt>
+                        <dd>${cartItems.size()}</dd>
+                    </dl>
+
+                    <p class="cartc-total">
+                        <span>Total</span>
+                        <strong><fmt:formatNumber value="${GrandTotal}" type="currency" currencySymbol="₹"/></strong>
+                    </p>
+
+                    <%-- the summary comes after the list, so hasProblem is already set here --%>
+                    <c:choose>
+                        <c:when test="${hasProblem}">
+                            <button type="button" class="btn btn-primary cartc-checkout" disabled>
+                                Fix the items to check out
+                            </button>
+                        </c:when>
+                        <c:otherwise>
+                            <a class="btn btn-primary cartc-checkout"
+                               href="${pageContext.request.contextPath}/checkout">Proceed to checkout</a>
+                        </c:otherwise>
+                    </c:choose>
+
+                    <a class="btn cartc-continue" href="${pageContext.request.contextPath}/menu">Continue shopping</a>
+                </aside>
+
+            </div>
+        </c:otherwise>
+    </c:choose>
+</main>
+
 </body>
 </html>

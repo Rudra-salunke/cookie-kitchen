@@ -21,7 +21,7 @@ public class CartDAO {
     public List<CartItem> getCartItems(Connection con,int userId)
             throws SQLException, ClassNotFoundException {
         List <CartItem> items=new ArrayList<>();
-        try(PreparedStatement ps=con.prepareStatement("SELECT ci.id,ci.product_id,ci.quantity,p.name,p.image_url,p.price,p.stock,p.is_available FROM cart_items as ci join products as p on ci.product_id=p.id where ci.user_id=? ORDER BY ci.id")
+        try(PreparedStatement ps=con.prepareStatement("SELECT ci.id,ci.product_id,ci.quantity,p.name,p.image_url,p.price,p.stock,p.is_available,p.category_id FROM cart_items as ci join products as p on ci.product_id=p.id where ci.user_id=? ORDER BY ci.id")
         ) {
             ps.setInt(1, userId);
             try(ResultSet rs = ps.executeQuery()){
@@ -36,7 +36,7 @@ public class CartDAO {
             throws SQLException, ClassNotFoundException {
         List <CartItem> items=new ArrayList<>();
         try(Connection con= DBConnection.getConnection();
-            PreparedStatement ps=con.prepareStatement("SELECT ci.id,ci.product_id,ci.quantity,p.name,p.image_url,p.price,p.stock,p.is_available FROM cart_items as ci join products as p on ci.product_id=p.id where ci.user_id=? ORDER BY ci.id")
+            PreparedStatement ps=con.prepareStatement("SELECT ci.id,ci.product_id,ci.quantity,p.name,p.image_url,p.price,p.stock,p.is_available,p.category_id FROM cart_items as ci join products as p on ci.product_id=p.id where ci.user_id=? ORDER BY ci.id")
         ) {
             ps.setInt(1, userId);
             try(ResultSet rs = ps.executeQuery()){
@@ -177,6 +177,8 @@ public class CartDAO {
                 rs.getString("image_url"),
                 rs.getBigDecimal("price"),
                 rs.getInt("stock"),
-                rs.getBoolean("is_available"));
+                rs.getBoolean("is_available"),
+                rs.getInt("category_id")
+        );
     }
 }
